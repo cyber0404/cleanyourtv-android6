@@ -21,7 +21,9 @@ perangkat tersebut.
 > 1920×1080, Android 6.0.1) pada 2026-12-21: terpasang, tampil bagus,
 > remote bekerja, dan sudah dijadikan Home — tombol Home langsung kembali
 > ke CleanYourTV 6 tanpa pilihan launcher, dan sesudah restart STB
-> langsung masuk CleanYourTV 6.
+> langsung masuk CleanYourTV 6. Sesudah debloat 23 aplikasi bawaan
+> (dinonaktifkan, bukan dihapus) dan restart, STB yang sama terasa lebih
+> ringan menurut pemiliknya.
 > Jangan jadikan ini satu-satunya launcher sebelum Anda membuktikan sendiri
 > tombol Home dan remote bekerja di perangkat Anda.
 
