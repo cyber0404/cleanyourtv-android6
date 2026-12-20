@@ -1,0 +1,71 @@
+name: Build CleanYourTV 6
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0'
+
+      # Repo ini tidak membawa gradle-wrapper.jar biner, jadi Gradle
+      # dipasang oleh action ini (versi sama dengan gradle-wrapper.properties).
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unit test, lint, dan build APK
+        run: gradle --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
+
+      - name: Siapkan nama APK
+        run: cp app/build/outputs/apk/release/app-release.apk CleanYourTV-Android6-B860H-v1.apk
+
+      - name: Upload APK sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CleanYourTV-Android6-B860H-v1
+          path: CleanYourTV-Android6-B860H-v1.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Unduh artifact APK
+        uses: actions/download-artifact@v4
+        with:
+          name: CleanYourTV-Android6-B860H-v1
+
+      - name: Buat GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            CleanYourTV-Android6-B860H-v1.apk \
+            --repo "${{ github.repository }}" \
+            --title "CleanYourTV 6 ${{ github.ref_name }}" \
+            --notes "Launcher CleanYourTV untuk Android 6 (API 23), fork tidak resmi oleh Cyber 004. Baca README dan docs/INSTAL-ADB.md sebelum memasang; pasang berdampingan dulu dan jangan nonaktifkan launcher lama sebelum Home terbukti bekerja."

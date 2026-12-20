@@ -1,0 +1,33 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration (SDK path, signing, secrets)
+local.properties
+keystore.properties
+*.keystore
+*.jks
+
+# APK/AAB hasil build tidak masuk repo (unduh dari Actions/Releases)
+*.apk
+*.aab
+*.ap_
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup perangkat / data pribadi jangan pernah ter-commit
+backup/
+packages*.txt
+getprop*.txt
+*.log

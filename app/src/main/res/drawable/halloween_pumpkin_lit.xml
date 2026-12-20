@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork vector jack-o'-lantern, lit face (replaces the upstream Fluent Emoji .webp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#3F7A3A" android:pathData="M46,16 C46,10 50,6 56,5 L57,12 C52,13 50,16 50,20 Z"/>
+    <path android:fillColor="#E8761A" android:pathData="M48,20 C28,20 14,36 14,56 C14,76 28,90 48,90 C68,90 82,76 82,56 C82,36 68,20 48,20 Z"/>
+    <path android:fillColor="#C75E10" android:pathData="M48,20 C38,20 32,36 32,56 C32,76 38,90 48,90 C58,90 64,76 64,56 C64,36 58,20 48,20 Z"/>
+    <path android:fillColor="#FFD34D" android:pathData="M30,48 L42,48 L36,38 Z"/>
+    <path android:fillColor="#FFD34D" android:pathData="M54,48 L66,48 L60,38 Z"/>
+    <path android:fillColor="#FFD34D" android:pathData="M28,62 L38,70 L46,62 L54,70 L62,62 L68,68 C62,78 54,82 48,82 C42,82 34,78 28,68 Z"/>
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork vector ghost (replaces the upstream Fluent Emoji .webp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#F4F6FB"
+        android:pathData="M48,10 C30,10 20,24 20,42 L20,84 L32,74 L42,84 L48,76 L54,84 L64,74 L76,84 L76,42 C76,24 66,10 48,10 Z"/>
+    <path android:fillColor="#1F2430" android:pathData="M38,42 m-4,0 a4,5.4 0,1 1,8 0 a4,5.4 0,1 1,-8 0"/>
+    <path android:fillColor="#1F2430" android:pathData="M58,42 m-4,0 a4,5.4 0,1 1,8 0 a4,5.4 0,1 1,-8 0"/>
+    <path android:fillColor="#1F2430" android:pathData="M48,58 m-3.4,0 a3.4,4.6 0,1 1,6.8 0 a3.4,4.6 0,1 1,-6.8 0"/>
+</vector>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CleanYourTV 6 fork TV banner (vector, replaces the upstream .jpg). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0B1F3A" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#12325E" android:pathData="M0,132 L320,72 L320,180 L0,180 Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M160,34 L224,90 L206,90 L206,142 L178,142 L178,108 L142,108 L142,142 L114,142 L114,90 L96,90 Z"/>
+    <path android:fillColor="#2DD4BF" android:pathData="M152,66 L184,84 L152,102 Z"/>
+    <path android:fillColor="#2DD4BF" android:pathData="M36,44 m-7,0 a7,7 0,1 1,14 0 a7,7 0,1 1,-14 0"/>
+    <path android:fillColor="#F59E0B" android:pathData="M284,128 m-6,0 a6,6 0,1 1,12 0 a6,6 0,1 1,-12 0"/>
+</vector>
