@@ -11,9 +11,15 @@ perangkat tersebut.
 **Cyber 004**.
 
 > **Status pengujian (jujur):** build bersih, lint NewApi, dan 372 unit test
-> lulus di lingkungan build lokal. **Belum terbukti di STB asli** — uji
-> perangkat (tampilan, remote, tombol Home) masih menunggu. Target contoh
-> yang dituju: ZTE B860H V1 (board `p212`, RAM 1 GB, layar 1920×1080).
+> lulus di lingkungan build lokal. APK pertama (`3.7-android6`) **crash saat
+> dibuka** di STB Android 6 asli (ZTE B860H V1, 2026-12-21):
+> `NoClassDefFoundError: Lkotlin/jvm/internal/Intrinsics;` karena
+> `kotlin-stdlib` transitif AndroidX hilang dari build tersebut.
+> `3.7-android6.1` memperbaikinya dengan mendeklarasikan
+> `kotlin-stdlib:1.7.10` secara eksplisit, tetapi **versi perbaikan ini
+> belum terbukti di STB asli** — uji perangkat (tampilan, remote, tombol
+> Home) masih menunggu. Target contoh yang dituju: ZTE B860H V1
+> (board `p212`, RAM 1 GB, layar 1920×1080).
 > Jangan jadikan ini satu-satunya launcher sebelum Anda membuktikan sendiri
 > tombol Home dan remote bekerja di perangkat Anda.
 

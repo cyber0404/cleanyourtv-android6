@@ -15,7 +15,9 @@ Fork tidak resmi ini dibuat dan dipelihara oleh **Cyber 004** agar launcher
 bisa berjalan di Android 6 (API 23), contoh target ZTE B860H V1
 (board `p212`, RAM 1 GB). Perubahan terhadap upstream:
 
-1. `minSdk` 26 → 23; `versionName` `3.7-android6`, `versionCode` 17.
+1. `minSdk` 26 → 23; `versionName` `3.7-android6.1`, `versionCode` 18.
+   (`3.7-android6`/`versionCode` 17 crash saat dibuka di STB Android 6 asli
+   karena `kotlin-stdlib` transitif hilang; lihat poin 10.)
 2. `applicationId` menjadi `id.cyber004.cleanyourtv6` dan label aplikasi
    menjadi **CleanYourTV 6**, supaya tidak bentrok dengan launcher resmi.
    Paket Java internal tetap `com.gathin.tvhome`.
@@ -54,6 +56,13 @@ bisa berjalan di Android 6 (API 23), contoh target ZTE B860H V1
    eksplisit di manifest.
 9. `gradle-wrapper.jar` tidak disertakan (repo murni teks); build memakai
    Gradle 8.9 terpasang atau workflow GitHub Actions.
+10. `org.jetbrains.kotlin:kotlin-stdlib:1.7.10` dideklarasikan eksplisit.
+    Konstruktor RecyclerView memanggil `customview-poolingcontainer`
+    (Kotlin), jadi stdlib wajib ada saat runtime; build pertama yang
+    kehilangannya crash di STB asli dengan
+    `NoClassDefFoundError: Lkotlin/jvm/internal/Intrinsics;`
+    (2026-12-21). Versi 1.7.10 selaras yang sudah diresolusi Gradle lewat
+    `annotation-experimental:1.3.0`.
 
 Tidak ada fitur inti yang dihapus diam-diam: semua pengurangan/fallback
 di atas adalah konsekuensi API Android 6 dan dicatat di sini serta README.
@@ -61,5 +70,6 @@ di atas adalah konsekuensi API Android 6 dan dicatat di sini serta README.
 ## Lisensi dependensi
 
 - AndroidX RecyclerView & DynamicAnimation: Apache License 2.0.
+- Kotlin standard library (`kotlin-stdlib`): Apache License 2.0.
 - `desugar_jdk_libs`: Apache License 2.0 / GPLv2+CE (OpenJDK).
 - JUnit (test saja): Eclipse Public License 1.0.

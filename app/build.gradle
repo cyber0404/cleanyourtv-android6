@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('id.cyber004.cleanyourtv6')
         minSdk 23
         targetSdk 34
-        versionCode 17
-        versionName '3.7-android6'
+        versionCode 18
+        versionName '3.7-android6.1'
         // BOOT_LISTING=1 (build-and-install): builds BootListing enabled, for Hisense's Launch Management (#3304).
         manifestPlaceholders = [
             bootListing: providers.gradleProperty('bootListing').getOrElse('false'),
@@ -57,6 +57,13 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+    // Explicit, do not rely on transitivity: RecyclerView's constructor calls
+    // customview-poolingcontainer (Kotlin), which needs kotlin-stdlib at runtime.
+    // A build that dropped it crashed on a real Android 6 STB with
+    // NoClassDefFoundError: Lkotlin/jvm/internal/Intrinsics; (2026-12-21).
+    // 1.7.10 is the version Gradle already resolves via
+    // androidx.annotation:annotation-experimental:1.3.0 (core 1.7.0).
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.7.10'
     // Test only (never in the APK): plain JVM tests for the module card validators, src/test.
     testImplementation 'junit:junit:4.13.2'
 }
