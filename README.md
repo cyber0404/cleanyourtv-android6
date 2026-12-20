@@ -16,10 +16,11 @@ perangkat tersebut.
 > `NoClassDefFoundError: Lkotlin/jvm/internal/Intrinsics;` karena
 > `kotlin-stdlib` transitif AndroidX hilang dari build tersebut.
 > `3.7-android6.1` memperbaikinya dengan mendeklarasikan
-> `kotlin-stdlib:1.7.10` secara eksplisit, tetapi **versi perbaikan ini
-> belum terbukti di STB asli** — uji perangkat (tampilan, remote, tombol
-> Home) masih menunggu. Target contoh yang dituju: ZTE B860H V1
-> (board `p212`, RAM 1 GB, layar 1920×1080).
+> `kotlin-stdlib:1.7.10` secara eksplisit. Versi perbaikan ini **sudah
+> terbukti di STB asli** ZTE B860H V1 (board `p212`, RAM 1 GB, layar
+> 1920×1080, Android 6.0.1) pada 2026-12-21: terpasang, tampil bagus,
+> remote bekerja, dan sudah dijadikan Home — tombol Home langsung kembali
+> ke CleanYourTV 6 tanpa pilihan launcher. Uji restart STB menyusul.
 > Jangan jadikan ini satu-satunya launcher sebelum Anda membuktikan sendiri
 > tombol Home dan remote bekerja di perangkat Anda.
 
@@ -97,7 +98,8 @@ untuk sideload lewat ADB, bukan untuk app store.
 - Ini fork komunitas, **bukan** produk resmi CleanYourTV/Gathin. Untuk
   Android 8+ gunakan launcher resmi dari
   [repo aslinya](https://github.com/Gathin23/cleanyourtv).
-- Belum teruji di perangkat asli (lihat status di atas). Fitur yang
+- Teruji di satu perangkat asli ZTE B860H V1 (lihat status di atas);
+  perangkat Android 6 lain belum tentu sama. Fitur yang
   bergantung API baru (label input kustom, input tersembunyi, warna
   ColorSpace, deteksi paket berubah) memakai fallback sederhana di
   Android 6.
